@@ -1,0 +1,75 @@
+{
+  "id": "com.prismatic7.tailscale",
+  "name": "Tailscale",
+  "version": "0.1.0",
+  "description": "Tailnet status, peers and exit node from the launcher.",
+  "author": "Chris Wenn",
+  "icon": "🕸",
+  "type": "extension",
+  "asyarSdk": "^4.20.0",
+  "category": "utilities",
+  "background": {
+    "main": "dist/worker.js"
+  },
+  "permissions": [
+    "shell:spawn"
+  ],
+  "permissionArgs": {
+    "shell:spawn": [
+      "sh"
+    ]
+  },
+  "commands": [
+    {
+      "id": "status",
+      "name": "Tailscale · Status",
+      "description": "Backend state, hostname and peer count",
+      "icon": "🕸",
+      "mode": "background"
+    },
+    {
+      "id": "hosts",
+      "name": "Tailscale · Hosts",
+      "description": "List online peers on the tailnet",
+      "icon": "🖧",
+      "mode": "background"
+    },
+    {
+      "id": "ip",
+      "name": "Tailscale · IP",
+      "description": "Show this machine's IPv4 tailnet address",
+      "icon": "📍",
+      "mode": "background"
+    },
+    {
+      "id": "exit-node",
+      "name": "Tailscale · Exit node",
+      "description": "Set or clear the exit node",
+      "icon": "🚪",
+      "mode": "background",
+      "arguments": [
+        {
+          "name": "host",
+          "type": "text",
+          "placeholder": "hostname — blank to clear",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "ping",
+      "name": "Tailscale · Ping",
+      "description": "Ping a peer over the tailnet",
+      "icon": "📡",
+      "mode": "background",
+      "arguments": [
+        {
+          "name": "host",
+          "type": "text",
+          "placeholder": "hostname or tailnet IP",
+          "required": true
+        }
+      ]
+    }
+  ]
+}
